@@ -1,0 +1,833 @@
+/* ============================================================
+   1. Theme Tokens
+   ============================================================ */
+:root {
+  /* 60% — light cool primary backgrounds */
+  --bg:              #EFF6FF;
+  --bg-gradient:     linear-gradient(160deg, #EEF4FF 0%, #F5F7FA 100%);
+
+  /* 30% — white surfaces & secondary panels */
+  --surface:         #FFFFFF;
+  --surface-2:       #EEF4FF;
+
+  /* Borders & dividers */
+  --border:          #D8E4FC;
+  --border-light:    #EBF1FF;
+
+  /* Typography */
+  --text:            #1A2332;
+  --text-muted:      #6B7C93;
+  --text-faint:      #9BAFC7;
+
+  /* 10% accent — deep cool blue for interactive elements */
+  --accent:          #0969DA;
+  --accent-hover:    #0550AE;
+  --accent-light:    #EEF4FF;
+
+  /* Timeline */
+  --timeline-line:   #C6D8F5;
+  --dot-inner:       #FFFFFF;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+
+  /* Border radii */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+
+  /* Hot colors — reserved for error/warning states only */
+  --error:       #DC2626;
+  --error-bg:    #FEF2F2;
+  --error-border:#FECACA;
+}
+
+[data-theme="dark"] {
+  --bg:              #0D1117;
+  --bg-gradient:     linear-gradient(160deg, #0D1117 0%, #111827 100%);
+
+  --surface:         #161B22;
+  --surface-2:       #21262D;
+
+  --border:          #30363D;
+  --border-light:    #21262D;
+
+  --text:            #E6EDF3;
+  --text-muted:      #8B949E;
+  --text-faint:      #656D76;
+
+  --accent:          #58A6FF;
+  --accent-hover:    #79C0FF;
+  --accent-light:    #1C2D4A;
+
+  --timeline-line:   #30363D;
+  --dot-inner:       #161B22;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.30), 0 1px 2px rgba(0,0,0,0.20);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.40), 0 2px 4px rgba(0,0,0,0.20);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.50), 0 4px 8px rgba(0,0,0,0.30);
+
+  --error-bg:    #1C1010;
+  --error-border:#4A1A1A;
+}
+
+
+/* ============================================================
+   2. Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+
+
+/* ============================================================
+   3. Header
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.logo svg {
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon-sun,
+.icon-moon {
+  position: absolute;
+  transition: opacity 0.2s, transform 0.3s;
+}
+
+[data-theme="light"] .icon-moon,
+[data-theme="dark"]  .icon-sun {
+  opacity: 0;
+  transform: scale(0.5) rotate(90deg);
+  pointer-events: none;
+}
+
+[data-theme="light"] .icon-sun,
+[data-theme="dark"]  .icon-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+
+/* ============================================================
+   4. Hero & Search
+   ============================================================ */
+.hero {
+  padding: 76px 24px 60px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.125rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.hero-tagline {
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.65;
+  margin-bottom: 40px;
+}
+
+.search-box {
+  width: 100%;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-faint);
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: var(--accent);
+}
+
+#username-input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+
+#username-input::placeholder {
+  color: var(--text-faint);
+}
+
+#username-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
+}
+
+[data-theme="dark"] #username-input:focus {
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 22px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Hot color — used sparingly only for error feedback */
+.input-error {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--error);
+  font-weight: 500;
+  min-height: 1.4em;
+  text-align: left;
+  padding: 0 4px;
+}
+
+
+/* ============================================================
+   5. Loading Spinner
+   ============================================================ */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 24px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ============================================================
+   6. Results Layout
+   ============================================================ */
+.results {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+
+/* ============================================================
+   7. User Profile Card
+   ============================================================ */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 28px;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.profile-login {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.profile-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.profile-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile-stat {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-stat strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   8. Year Summary Bar (Bonus Feature)
+   ============================================================ */
+.year-summary {
+  margin-bottom: 40px;
+}
+
+.year-summary-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+.year-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.year-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  font-family: inherit;
+}
+
+.year-tag:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.year-count {
+  background: var(--surface-2);
+  color: var(--text-faint);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.year-tag:hover .year-count {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+
+/* ============================================================
+   9. Timeline
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--timeline-line) 80%, transparent);
+  border-radius: 1px;
+}
+
+/* Year Section */
+.year-section {
+  margin-bottom: 48px;
+}
+
+.year-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.year-dot {
+  position: absolute;
+  left: -36px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--dot-inner);
+  box-shadow: 0 0 0 2px var(--accent);
+  z-index: 1;
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.year-label {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.year-repo-count {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-faint);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+/* Repo Cards */
+.year-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.repo-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s, background 0.25s;
+  animation: fadeSlideIn 0.35s ease both;
+}
+
+/* Connector dot from timeline line to card */
+.repo-card::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 26px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+/* Horizontal connector line */
+.repo-card::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 29px;
+  width: 20px;
+  height: 2px;
+  background: var(--border);
+  transition: background 0.2s;
+}
+
+.repo-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.repo-card:hover::before {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.repo-card:hover::after {
+  background: var(--accent);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.repo-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 0.15s;
+  line-height: 1.3;
+}
+
+.repo-name:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.card-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.date-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-faint);
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.language-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fork-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 3px 7px;
+}
+
+.repo-description {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.repo-description.no-desc {
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: var(--text-faint);
+}
+
+
+/* ============================================================
+   10. Footer
+   ============================================================ */
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+  color: var(--text-faint);
+}
+
+.site-footer a {
+  color: var(--text-muted);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+
+/* ============================================================
+   11. Animations
+   ============================================================ */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* ============================================================
+   12. Responsive
+   ============================================================ */
+@media (max-width: 600px) {
+  .hero {
+    padding: 48px 16px 40px;
+  }
+
+  .results {
+    padding: 0 16px 60px;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .btn-primary {
+    justify-content: center;
+  }
+
+  .user-profile {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .profile-stats {
+    justify-content: center;
+  }
+
+  .timeline {
+    padding-left: 24px;
+  }
+
+  .timeline::before {
+    left: 5px;
+  }
+
+  .year-dot {
+    left: -28px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .repo-card::before {
+    left: -20px;
+    width: 6px;
+    height: 6px;
+    top: 24px;
+  }
+
+  .repo-card::after {
+    left: -14px;
+    top: 26px;
+    width: 14px;
+  }
+
+  .card-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-badges {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ============================================================
+   13. Reduced Motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
